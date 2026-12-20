@@ -49,4 +49,4 @@ The logo is `public/logo.svg`, re-traced at high resolution and curve-fitted so 
 3. Repo **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 4. Push again (or run the workflow manually). Done.
 
-Social preview / canonical URL point at `https://thrytes.github.io/` in `src/layouts/Layout.astro` and `astro.config.mjs` — update both if you add a custom domain.
+Social preview / canonical URL point at `https://thrytes.vercel.app/` in `src/layouts/Layout.astro` and `astro.config.mjs` — update both if you add a custom domain.
