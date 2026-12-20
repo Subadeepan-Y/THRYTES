@@ -1,7 +1,7 @@
 ---
 import { site } from '../data/site';
 
-const { contact, email, github, product, work } = site;
+const { contact, email, github, instagram, product, work } = site;
 const rustStudio = work.find((project) => project.name === 'Rust Studio');
 ---
 
@@ -49,6 +49,9 @@ const rustStudio = work.find((project) => project.name === 'Rust Studio');
           </a>
         )
       }
+      <a href={instagram} target="_blank" rel="noopener">
+        Instagram <span class="arrow" aria-hidden="true">↗</span>
+      </a>
       <span class="contact__place">India — IST (UTC+5:30)</span>
     </div>
 

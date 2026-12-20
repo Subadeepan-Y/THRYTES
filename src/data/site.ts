@@ -17,6 +17,7 @@ export const site = {
   name: 'Thrytes',
   email: 'thrytes@gmail.com',
   github: 'https://github.com/Thrytes',
+  instagram: 'https://www.instagram.com/thrytes/',
   location: 'India',
   founded: '2026',
   product: {
