@@ -1,8 +1,7 @@
 ---
 import { site } from '../data/site';
 
-const { contact, email, github, instagram, product, work } = site;
-const rustStudio = work.find((project) => project.name === 'Rust Studio');
+const { contact, email, github, instagram } = site;
 ---
 
 <section class="contact" id="contact" aria-labelledby="contact-title">
@@ -39,16 +38,6 @@ const rustStudio = work.find((project) => project.name === 'Rust Studio');
       <a href={github} target="_blank" rel="noopener">
         GitHub <span class="arrow" aria-hidden="true">↗</span>
       </a>
-      <a href={product.url} target="_blank" rel="noopener">
-        FinGrow <span class="arrow" aria-hidden="true">↗</span>
-      </a>
-      {
-        rustStudio && (
-          <a href={rustStudio.url} target="_blank" rel="noopener">
-            Rust Studio <span class="arrow" aria-hidden="true">↗</span>
-          </a>
-        )
-      }
       <a href={instagram} target="_blank" rel="noopener">
         Instagram <span class="arrow" aria-hidden="true">↗</span>
       </a>
