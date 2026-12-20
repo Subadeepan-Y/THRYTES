@@ -33,8 +33,8 @@ if (!prefersReduced) {
   intro
     .fromTo(
       '[data-intro="logo"]',
-      { autoAlpha: 0, filter: 'blur(16px)', scale: 1.04 },
-      { autoAlpha: 1, filter: 'blur(0px)', scale: 1, duration: 1.15 }
+      { autoAlpha: 0, scale: 1.035, y: 10 },
+      { autoAlpha: 1, scale: 1, y: 0, duration: 1.05 }
     )
     .fromTo(
       '[data-intro="line"]',
