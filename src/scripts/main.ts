@@ -81,7 +81,7 @@ if (!prefersReduced) {
   /* ---------------------------------------------------------------------
      Stage — hero lifts away, about layer develops behind it
      --------------------------------------------------------------------- */
-  mm.add('(min-height: 561px) and (prefers-reduced-motion: no-preference)', () => {
+  mm.add('(min-height: 640px) and (prefers-reduced-motion: no-preference)', () => {
     if (!stage) return;
 
     const heroInner = stage.querySelector<HTMLElement>('.hero__inner');
