@@ -175,9 +175,9 @@ if (!prefersReduced) {
   gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach((el) => {
     gsap.fromTo(
       el,
-      { autoAlpha: 0, y: 26 },
+      { opacity: 0, y: 26 },
       {
-        autoAlpha: 1,
+        opacity: 1,
         y: 0,
         duration: 0.95,
         ease: 'power3.out',
