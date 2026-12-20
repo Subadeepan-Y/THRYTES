@@ -1,0 +1,32 @@
+---
+import { site } from '../data/site';
+
+const { work } = site;
+---
+
+<section class="work" id="work" aria-label="Work">
+  <div class="work__top">
+    <span class="eyebrow">03 — Work</span>
+    <span class="eyebrow">Local-first, by default</span>
+  </div>
+
+  <div class="work__list">
+    {
+      work.map((project, i) => (
+        <a class="work__row" href={project.url} target="_blank" rel="noopener" data-reveal>
+          <span class="work__cell">
+            <span class="work__index">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="work__name">{project.name}</h3>
+          </span>
+          <span class="work__stack">{project.stack}</span>
+          <span class="work__meta">
+            <span class="work__status">{project.status}</span>
+            <span class="work__link">
+              GitHub <span class="arrow" aria-hidden="true">↗</span>
+            </span>
+          </span>
+        </a>
+      ))
+    }
+  </div>
+</section>

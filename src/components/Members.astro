@@ -1,0 +1,57 @@
+---
+import { site } from '../data/site';
+
+const members = site.members;
+const total = String(members.length).padStart(2, '0');
+---
+
+<section class="members" id="members" data-members aria-label="Members">
+  <div class="members__top">
+    <span class="eyebrow">02 — Members</span>
+    <span class="eyebrow">Three people, one studio</span>
+  </div>
+
+  <div class="members__grid">
+    {
+      members.map((member, i) => (
+        <article class="member" data-member>
+          <div class="member__head">
+            <span class="member__index">{String(i + 1).padStart(2, '0')}</span>
+            <span class="member__count">/ {total}</span>
+          </div>
+
+          <div class="member__portrait">
+            <img
+              src={member.avatar}
+              alt={`Portrait of ${member.name}`}
+              width="460"
+              height="460"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+
+          <div class="member__body">
+            <h3 class="member__name">{member.name}</h3>
+            <p class="member__role">{member.role}</p>
+            <p class="member__line">{member.line}</p>
+            <div class="member__links">
+              <a class="member__link" href={member.github} target="_blank" rel="noopener">
+                <span>@{member.handle}</span>
+                <span class="arrow" aria-hidden="true">
+                  ↗
+                </span>
+              </a>
+              <a class="member__link member__link--quiet" href={member.portfolio} target="_blank" rel="noopener">
+                <span>Portfolio</span>
+                <span class="arrow" aria-hidden="true">
+                  ↗
+                </span>
+              </a>
+            </div>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</section>

@@ -1,0 +1,27 @@
+---
+const items = [
+  'Thrytes',
+  'Independent software studio',
+  'India',
+  'Est. 2026',
+  'Local-first',
+  'Your data stays yours',
+];
+---
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    {
+      [0, 1].map(() => (
+        <div class="marquee__group">
+          {items.map((item) => (
+            <span class="marquee__item">
+              {item}
+              <span class="marquee__sep">✳</span>
+            </span>
+          ))}
+        </div>
+      ))
+    }
+  </div>
+</div>

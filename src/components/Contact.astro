@@ -1,0 +1,65 @@
+---
+import { site } from '../data/site';
+
+const { contact, email, github, product, work } = site;
+const rustStudio = work.find((project) => project.name === 'Rust Studio');
+---
+
+<section class="contact" id="contact" aria-labelledby="contact-title">
+  <div class="contact__top">
+    <span class="eyebrow">04 — Contact</span>
+    <span class="eyebrow">{contact.note}</span>
+  </div>
+
+  <div class="contact__main">
+    <p class="contact__kicker" data-reveal>{contact.kicker}</p>
+    <h2 class="contact__title" id="contact-title">
+      {
+        contact.title.map((line) => (
+          <span class="mask">
+            <span class="mask__inner" data-reveal>
+              {line}
+            </span>
+          </span>
+        ))
+      }
+    </h2>
+
+    <a class="contact__mail" href={`mailto:${email}`} data-reveal>
+      <span class="contact__mail-label">Write to us</span>
+      <span class="contact__mail-address">
+        <span class="contact__mail-text">{email}</span>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </span>
+    </a>
+  </div>
+
+  <div class="contact__bottom">
+    <div class="contact__links" data-reveal>
+      <a href={github} target="_blank" rel="noopener">
+        GitHub <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+      <a href={product.url} target="_blank" rel="noopener">
+        FinGrow <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+      {
+        rustStudio && (
+          <a href={rustStudio.url} target="_blank" rel="noopener">
+            Rust Studio <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        )
+      }
+      <span class="contact__place">India — IST (UTC+5:30)</span>
+    </div>
+
+    <footer class="footer">
+      <span>© 2026 Thrytes</span>
+      <span class="footer__mid">Local-first, by default.</span>
+      <a href="#top">Back to top ↑</a>
+    </footer>
+  </div>
+
+  <div class="contact__mark" aria-hidden="true">
+    <img src="/logo.svg" alt="" loading="lazy" decoding="async" />
+  </div>
+</section>

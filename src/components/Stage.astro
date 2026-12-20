@@ -1,0 +1,129 @@
+---
+import { site } from '../data/site';
+
+const { hero, about } = site;
+---
+
+<section class="stage" data-stage aria-label="Introduction">
+  <div class="stage__sticky">
+    <div class="layer layer--hero" data-hero-layer>
+      <div class="hero">
+        <div class="hero__top" data-intro="foot">
+          <span class="eyebrow">Independent software studio</span>
+          <span class="eyebrow">India — Est. 2026</span>
+        </div>
+
+        <div class="hero__field">
+          <div class="hero__inner">
+            <h1 class="hero__logo" data-intro="logo">
+            <img
+              class="hero__logo-img"
+              src="/logo.svg"
+              alt="Thrytes"
+              width="2420"
+              height="396"
+              fetchpriority="high"
+            />
+            <img class="hero__logo-slice hero__logo-slice--a" src="/logo.svg" alt="" aria-hidden="true" />
+            <img class="hero__logo-slice hero__logo-slice--b" src="/logo.svg" alt="" aria-hidden="true" />
+          </h1>
+
+          <p class="hero__tagline">
+            <span class="hero__line hero__line--1" data-text={hero.line1} data-intro="line">
+              {hero.line1}
+            </span>
+            <span class="hero__line hero__line--2" data-text={hero.line2} data-intro="line">
+              {hero.line2}
+            </span>
+          </p>
+
+          <div class="hero__work" data-intro="line">
+            <span class="hero__work-label">{hero.workLabel}</span>
+            <span class="hero__work-list">
+              {
+                hero.work.map((item, i) => (
+                  <a class="hero__work-item" href={item.url} target="_blank" rel="noopener">
+                    <span class="hero__work-index">{String(i + 1).padStart(2, '0')}</span>
+                    <span class="hero__work-name">{item.name}</span>
+                    <span class="hero__work-note">{item.note}</span>
+                    <span class="arrow" aria-hidden="true">↗</span>
+                  </a>
+                ))
+              }
+            </span>
+          </div>
+          </div>
+
+          <div class="hero__disciplines" aria-hidden="true">
+            <span>Design engineering</span>
+            <span>Systems &amp; AI</span>
+            <span>Product engineering</span>
+          </div>
+        </div>
+
+        <div class="hero__foot" data-intro="foot">
+          <a class="hero__meta hero__meta--link" href={`mailto:${site.email}`}>{site.email}</a>
+          <a class="scroll-cue" href="#about" data-scroll-cue aria-label="Scroll to about">
+            <span>Scroll</span>
+            <span class="scroll-cue__line" aria-hidden="true"></span>
+          </a>
+          <a class="hero__meta hero__meta--link" href={site.github} target="_blank" rel="noopener">
+            GitHub <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="layer layer--about" id="about" data-about-layer>
+      <div class="about">
+        <div class="about__top">
+          <span class="eyebrow">01 — About</span>
+          <span class="eyebrow">Est. 2026</span>
+        </div>
+
+        <div class="about__body">
+          <h2 class="about__statement">
+            {
+              about.statement.map((line) => (
+                <span class="mask">
+                  <span class="mask__inner" data-about-line>
+                    {line}
+                  </span>
+                </span>
+              ))
+            }
+          </h2>
+
+          <ul class="about__principles" aria-label="Principles">
+            {about.principles.map((principle) => <li>{principle}</li>)}
+          </ul>
+
+          <div class="about__row">
+            <div class="about__copy">
+              {
+                about.lines.map((line) => (
+                  <p data-about-copy>{line}</p>
+                ))
+              }
+            </div>
+
+            <dl class="about__facts" data-about-facts>
+              {
+                about.facts.map((fact) => (
+                  <div class="about__fact" data-about-fact>
+                    <dt>{fact.label}</dt>
+                    <dd>{fact.value}</dd>
+                  </div>
+                ))
+              }
+            </dl>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <span class="stage__progress" aria-hidden="true">
+      <span data-stage-progress-bar></span>
+    </span>
+  </div>
+</section>

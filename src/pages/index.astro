@@ -1,0 +1,23 @@
+﻿---
+import Layout from '../layouts/Layout.astro';
+import Stage from '../components/Stage.astro';
+import Members from '../components/Members.astro';
+import Work from '../components/Work.astro';
+import Marquee from '../components/Marquee.astro';
+import Contact from '../components/Contact.astro';
+---
+
+<Layout>
+  <main id="main">
+    <Stage />
+    <Members />
+    <Work />
+    <Marquee />
+    <Contact />
+  </main>
+
+  <script>
+    import '../scripts/main.ts';
+  </script>
+</Layout>
+
