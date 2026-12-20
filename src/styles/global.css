@@ -987,18 +987,9 @@ html.lenis body {
     color 0.55s var(--ease);
 }
 
-.member__link--quiet {
-  color: rgba(255, 255, 255, 0.55);
-  border-bottom-color: transparent;
-}
-
 .member__link:hover {
   border-color: #fff;
   color: #fff;
-}
-
-.member__link--quiet:hover {
-  border-bottom-color: #fff;
 }
 
 .member__link:hover .arrow {
@@ -1041,11 +1032,6 @@ html.lenis body {
 
   .member:hover .member__link {
     border-bottom-color: rgba(0, 0, 0, 0.28);
-  }
-
-  .member:hover .member__link--quiet {
-    color: rgba(0, 0, 0, 0.55);
-    border-bottom-color: transparent;
   }
 
   .member:hover .member__link:hover {

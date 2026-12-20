@@ -138,13 +138,13 @@ if (!prefersReduced) {
       .to(
         copyParas,
         { autoAlpha: 1, y: 0, duration: 0.4, stagger: 0.06, ease: 'power2.out' },
-        0.64
+        0.54
       )
-      .to(factsBlock, { autoAlpha: 1, duration: 0.24, ease: 'power2.out' }, 0.7)
+      .to(factsBlock, { autoAlpha: 1, duration: 0.24, ease: 'power2.out' }, 0.58)
       .to(
         facts,
         { autoAlpha: 1, y: 0, duration: 0.32, stagger: 0.05, ease: 'power2.out' },
-        0.72
+        0.6
       )
       // hold: settled about panel stays readable before unpinning
       .to(aboutLayer, { autoAlpha: 1, duration: 0.45 }, 1.29);
