@@ -51,18 +51,18 @@ export const site = {
   },
   work: [
     {
-      name: 'FinGrow',
-      note: 'Private finance workspace',
-      stack: 'Desktop & Android · Local-first',
-      status: 'Product',
-      url: 'https://github.com/Thrytes/FinGrow',
-    },
-    {
       name: 'Rust Studio',
       note: 'Native Android IDE in Rust',
       stack: 'Native IDE · Rust',
       status: 'Open source',
       url: 'https://github.com/Thrytes/Android-Studio-Rust-Port',
+    },
+    {
+      name: 'FinGrow',
+      note: 'Private finance workspace',
+      stack: 'Desktop & Android · Local-first',
+      status: 'Product',
+      url: 'https://github.com/Thrytes/FinGrow',
     },
   ],
   members: [
