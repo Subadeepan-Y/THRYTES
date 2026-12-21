@@ -296,6 +296,37 @@ html.lenis body {
   pointer-events: none;
 }
 
+/* First-load intro clip: 16:9 particles video scaled so its formed wordmark
+   sits exactly over the SVG mark, then hands off to the crisp SVG logo. */
+.hero__intro {
+  display: none;
+  position: absolute;
+  top: -198.58%;
+  left: -3.595%;
+  z-index: 2;
+  width: 107.984%;
+  max-width: none;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  pointer-events: none;
+  user-select: none;
+}
+
+.hero__field.is-intro-video {
+  border-color: transparent;
+  background-image: none;
+}
+
+.hero__inner.is-intro-video .hero__intro {
+  display: block;
+}
+
+.hero__inner.is-intro-video .hero__logo-img,
+.hero__inner.is-intro-video .hero__logo-slice {
+  opacity: 0;
+}
+
 /* Logo: base mark + two clipped copies used only for the occasional glitch */
 .hero__logo {
   position: relative;

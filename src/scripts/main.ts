@@ -27,32 +27,21 @@ if (!prefersReduced) {
   gsap.ticker.lagSmoothing(0);
 
   /* ---------------------------------------------------------------------
-     Intro — logo clears from blur, two lines follow, foot settles last
+     Intro — particle clip forms the wordmark, copy follows, then glitches
      --------------------------------------------------------------------- */
-  const intro = gsap.timeline({ defaults: { ease: 'power3.out' }, delay: 0.15 });
-  intro
-    .fromTo(
-      '[data-intro="logo"]',
-      { autoAlpha: 0, scale: 1.035, y: 10 },
-      { autoAlpha: 1, scale: 1, y: 0, duration: 1.05 }
-    )
-    .fromTo(
-      '[data-intro="line"]',
-      { autoAlpha: 0, y: 22 },
-      { autoAlpha: 1, y: 0, duration: 0.85, stagger: 0.1 },
-      '-=0.62'
-    )
-    .fromTo(
-      '[data-intro="foot"]',
-      { autoAlpha: 0, y: 12 },
-      { autoAlpha: 1, y: 0, duration: 0.8 },
-      '-=0.45'
-    );
-
-  /* Alternate glitches: logo alone, then all the text below as one unit, then
-     logo again. Each waits a fresh random 10–15s. Durations mirror global.css. */
   const heroInner = document.querySelector<HTMLElement>('.hero__inner');
-  if (heroInner) {
+  const heroField = document.querySelector<HTMLElement>('.hero__field');
+  const logo = document.querySelector<HTMLElement>('[data-intro="logo"]');
+  const introVideo = document.querySelector<HTMLVideoElement>('[data-intro-video]');
+  const introSource = introVideo?.querySelector<HTMLSourceElement>('source');
+
+  let glitchesStarted = false;
+  const startGlitches = () => {
+    if (glitchesStarted || !heroInner) return;
+    glitchesStarted = true;
+
+    /* Alternate glitches: logo alone, then all the text below as one unit, then
+       logo again. Each waits a fresh random 10–15s. Durations mirror global.css. */
     const glitches = [
       { cls: 'is-glitching-logo', ms: 1300 },
       { cls: 'is-glitching-text', ms: 1200 },
@@ -74,6 +63,127 @@ if (!prefersReduced) {
       }, glitch.ms);
     };
     window.setTimeout(runGlitch, 10000 + Math.random() * 5000);
+  };
+
+  const revealHeroCopy = () => {
+    gsap
+      .timeline({ defaults: { ease: 'power3.out' } })
+      .fromTo(
+        '[data-intro="line"]',
+        { autoAlpha: 0, y: 22 },
+        { autoAlpha: 1, y: 0, duration: 0.85, stagger: 0.1 }
+      )
+      .fromTo(
+        '[data-intro="foot"]',
+        { autoAlpha: 0, y: 12 },
+        { autoAlpha: 1, y: 0, duration: 0.8 },
+        '-=0.5'
+      );
+    startGlitches();
+  };
+
+  let heroIntroDone = false;
+  let videoStarted = false;
+  let stopIntroVideo = () => {};
+
+  const leaveVideoState = () => {
+    heroInner?.classList.remove('is-intro-video');
+    heroField?.classList.remove('is-intro-video');
+    introVideo?.pause();
+    stopIntroVideo();
+  };
+
+  const finishVideoIntro = () => {
+    if (heroIntroDone) return;
+    heroIntroDone = true;
+    leaveVideoState();
+    if (logo) gsap.set(logo, { autoAlpha: 1 });
+    revealHeroCopy();
+  };
+
+  const runStaticIntro = () => {
+    if (heroIntroDone) return;
+    heroIntroDone = true;
+    leaveVideoState();
+    if (!logo) {
+      revealHeroCopy();
+      return;
+    }
+    gsap
+      .timeline({ defaults: { ease: 'power3.out' } })
+      .fromTo(
+        logo,
+        { autoAlpha: 0, scale: 1.035, y: 10 },
+        { autoAlpha: 1, scale: 1, y: 0, duration: 0.9 }
+      )
+      .add(revealHeroCopy, '-=0.5');
+  };
+
+  if (!introVideo || !logo) {
+    runStaticIntro();
+  } else {
+    // Frame 98 of the 30fps clip is the first fully solid wordmark (3.267s).
+    const SOLID_AT = 3.25;
+    let frameRequest = 0;
+    const onPlaying = () => {
+      videoStarted = true;
+    };
+    const onTimeUpdate = () => {
+      if (introVideo.currentTime >= SOLID_AT) finishVideoIntro();
+    };
+    const onVideoError = () => {
+      if (videoStarted) finishVideoIntro();
+      else runStaticIntro();
+    };
+    const watchdog = window.setTimeout(() => {
+      if (videoStarted) finishVideoIntro();
+      else runStaticIntro();
+    }, 8000);
+
+    const onFrame: VideoFrameRequestCallback = (_now, metadata) => {
+      if (heroIntroDone) return;
+      videoStarted = true;
+      if (metadata.mediaTime >= SOLID_AT) {
+        finishVideoIntro();
+        return;
+      }
+      frameRequest = introVideo.requestVideoFrameCallback(onFrame);
+    };
+
+    introVideo.addEventListener('playing', onPlaying);
+    introVideo.addEventListener('timeupdate', onTimeUpdate);
+    introVideo.addEventListener('ended', finishVideoIntro);
+    introVideo.addEventListener('error', onVideoError);
+    introSource?.addEventListener('error', onVideoError);
+
+    stopIntroVideo = () => {
+      window.clearTimeout(watchdog);
+      introVideo.removeEventListener('playing', onPlaying);
+      introVideo.removeEventListener('timeupdate', onTimeUpdate);
+      introVideo.removeEventListener('ended', finishVideoIntro);
+      introVideo.removeEventListener('error', onVideoError);
+      introSource?.removeEventListener('error', onVideoError);
+      if (frameRequest && 'cancelVideoFrameCallback' in introVideo) {
+        introVideo.cancelVideoFrameCallback(frameRequest);
+      }
+    };
+
+    heroInner?.classList.add('is-intro-video');
+    heroField?.classList.add('is-intro-video');
+    gsap.set(logo, { autoAlpha: 1 });
+    introVideo.muted = true;
+    introVideo.preload = 'auto';
+    introVideo.load();
+    if ('requestVideoFrameCallback' in introVideo) {
+      frameRequest = introVideo.requestVideoFrameCallback(onFrame);
+    }
+    const playback = introVideo.play();
+    if (playback) {
+      playback.catch(() => {
+        if (videoStarted) finishVideoIntro();
+        else runStaticIntro();
+      });
+    }
   }
 
   const mm = gsap.matchMedia();

@@ -16,6 +16,20 @@ const { hero, about } = site;
         <div class="hero__field">
           <div class="hero__inner">
             <div class="hero__logo" data-intro="logo">
+            <video
+              class="hero__intro"
+              data-intro-video
+              width="1280"
+              height="720"
+              muted
+              playsinline
+              preload="none"
+              aria-hidden="true"
+              tabindex="-1"
+              disablepictureinpicture
+            >
+              <source data-intro-video-source src="/hero-intro.mp4" type="video/mp4" />
+            </video>
             <img
               class="hero__logo-img"
               src="/logo.svg"
