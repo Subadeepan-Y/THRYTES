@@ -90,7 +90,7 @@ export const site = {
       name: 'Harish C',
       handle: 'harishc-dev',
       role: 'Product Engineering',
-      line: 'Web apps, finance, and kernel workflows.',
+      line: 'Web Apps, Finance and Kernel workflows - fast, dependable and built to be used daily',
       github: 'https://github.com/harishc-dev',
       portfolio: 'https://harishc-dev.netlify.app',
       avatar: '/members/harishc.jpg',
