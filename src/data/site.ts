@@ -6,6 +6,7 @@ export interface Member {
   github: string;
   portfolio: string;
   avatar: string;
+  colorPortrait?: boolean;
 }
 
 export interface Fact {
@@ -74,6 +75,7 @@ export const site = {
       github: 'https://github.com/Subadeepan-Y',
       portfolio: 'https://subadeepan.vercel.app',
       avatar: '/members/subadeepan.jpg',
+      colorPortrait: true,
     },
     {
       name: 'Guhanavish',
@@ -88,7 +90,7 @@ export const site = {
       name: 'Harish C',
       handle: 'harishc-dev',
       role: 'Product Engineering',
-      line: 'Web apps and finance workflows — fast, dependable, and built to be used daily.',
+      line: 'Web apps, finance, and kernel workflows.',
       github: 'https://github.com/harishc-dev',
       portfolio: 'https://harishc-dev.netlify.app',
       avatar: '/members/harishc.jpg',

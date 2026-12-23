@@ -955,6 +955,10 @@ html.lenis body {
     box-shadow 0.55s var(--ease);
 }
 
+.member__portrait img.member__portrait-img--color {
+  filter: none;
+}
+
 .member__body {
   display: flex;
   flex: 1;

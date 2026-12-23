@@ -23,6 +23,7 @@ const total = String(members.length).padStart(2, '0');
 
           <div class="member__portrait">
             <img
+              class:list={['member__portrait-img', member.colorPortrait && 'member__portrait-img--color']}
               src={member.avatar}
               alt={`Portrait of ${member.name}`}
               width="460"
@@ -37,14 +38,14 @@ const total = String(members.length).padStart(2, '0');
             <p class="member__role">{member.role}</p>
             <p class="member__line">{member.line}</p>
             <div class="member__links">
-              <a class="member__link" href={member.github} target="_blank" rel="noopener">
-                <span>@{member.handle}</span>
+              <a class="member__link" href={member.portfolio} target="_blank" rel="noopener">
+                <span>Portfolio</span>
                 <span class="arrow" aria-hidden="true">
                   ↗
                 </span>
               </a>
-              <a class="member__link" href={member.portfolio} target="_blank" rel="noopener">
-                <span>Portfolio</span>
+              <a class="member__link" href={member.github} target="_blank" rel="noopener">
+                <span>@{member.handle}</span>
                 <span class="arrow" aria-hidden="true">
                   ↗
                 </span>
