@@ -27,7 +27,7 @@ export const site = {
   },
   hero: {
     line1: 'Software that stays yours.',
-    line2: 'A local-first studio from India.',
+    line2: 'A local-first Dev team from India.',
     workLabel: 'Currently building',
     work: [
       { name: 'FinGrow', note: 'Private finance workspace', url: 'https://github.com/Thrytes/FinGrow' },
@@ -38,7 +38,7 @@ export const site = {
     statement: ['Your data belongs', 'on your device.'],
     principles: ['Works offline', 'No accounts', 'Stays yours'],
     lines: [
-      'Thrytes is an independent software studio from India.',
+      'Thrytes is an independent software Dev team from India.',
       'We build local-first tools — software that works offline, asks for no account, and keeps you in control.',
       'Our first product, FinGrow, brings your accounts, investments and documents into one private workspace on desktop and Android.',
       'We are also building Rust Studio — an Android Studio port written in Rust.',

@@ -36,7 +36,7 @@ On a fresh load (or new tab), the hero first plays `public/hero-intro.mp4` — t
 - **Stage** (`Stage.astro`, 300vh): the hero layer is pinned. The logo + two lines lift and fade while the about layer fades in behind them, then its lines, paragraphs and facts reveal on scrub. A hold at the end keeps the about panel readable before it unpins.
 - **Work** (`Work.astro`): Rust Studio and FinGrow as oversized editorial rows; each row flips to paper on hover. Rows fade up once on scroll.
 - **Members** (`Members.astro`): three equal boxes in one row — Subadeepan, Guhanavish, Harish — that reveal together on scroll. Each card flips to white on hover. The row stays three-up down to 601px wide; phones get stacked cards.
-- **Marquee** (`Marquee.astro`): a hairline-bounded ticker of studio facts between Work and Contact. Paused under reduced motion.
+- **Marquee** (`Marquee.astro`): a hairline-bounded ticker of Dev facts between Work and Contact. Paused under reduced motion.
 - **Contact** (`Contact.astro`): the page flips to white paper — big title, email, links, footer, and a full-width wordmark. Per-element fade-up.
 - **Details**: corner ticks (`.frame`, blended so they stay visible on black and white), thin monochrome scrollbar, and a 1px scrub-progress line at the bottom of the pinned stage.
 - `prefers-reduced-motion: reduce` or no JS: intro clip skipped, no pins, no smooth scroll — everything renders in a static, linear page. Pins also switch off on viewports shorter than 561px.
